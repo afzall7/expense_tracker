@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartExpense Local PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <section id="page-front" class="app-page active">
+            <div class="welcome-hero">
+                <div class="app-badge">💻 Native INR Balance Engine Active</div>
+                <div class="main-logo"><span class="logo-bg">📊</span></div>
+                <h1>Track Smarter.<br><span class="highlight-text">Save Bigger.</span></h1>
+                <p>Advanced local automation, Indian Rupees database tier, and real-time pattern charts.</p>
+                <button id="btn-enter-app" class="cta-btn primary-cta">Launch Tracker Instance</button>
+            </div>
+            <footer class="front-footer">⚡ Native Node Build Tier v4.5</footer>
+        </section>
+
+        <section id="page-expense" class="app-page">
+            <header class="dashboard-card">
+                <div class="dashboard-header-row">
+                    <h3>Live Ledger Overview</h3>
+                    <button id="btn-back-home" class="logout-btn">◀ Home</button>
+                </div>
+                
+                <div class="balance-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div class="stat-box" style="background: rgba(255,255,255,0.02); padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Total Budget</span>
+                        <h2 id="budget-amount" style="font-size: 1.4rem; color: #f8fafc; margin-top: 0.25rem;">---</h2>
+                    </div>
+                    <div class="stat-box" style="background: rgba(255,255,255,0.02); padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Total Expense</span>
+                        <h2 id="total-amount" style="font-size: 1.4rem; color: #ef4444; margin-top: 0.25rem;">₹0.00</h2>
+                    </div>
+                </div>
+                
+                <div class="left-amount-box" style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.2); margin-top: 1rem; text-align: center;">
+                    <span style="font-size: 0.85rem; color: #34d399; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">💰 Left Amount (Remaining Balance)</span>
+                    <h1 id="left-amount" style="font-size: 2.2rem; color: #10b981; margin-top: 0.25rem; font-weight: 700;">---</h1>
+                </div>
+
+                <div id="budget-alert-banner" class="alert-banner hidden">
+                    ⚠️ warning: Category budget threshold running greater than 80%!
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="chart-container-wrapper">
+                    <h3>Visual Pattern Recognition</h3>
+                    <canvas id="analyticsChart" width="100%" height="250px"></canvas>
+                </div>
+
+                <div class="form-section config-panel">
+                    <h3>App Settings Matrix</h3>
+                    <div class="inline-controls">
+                        <div class="input-group">
+                            <label for="budget-limit">Set Monthly Total Budget (₹)</label>
+                            <input type="number" id="budget-limit" value="" placeholder="e.g. 5000" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Ingest Transaction Node</h2>
+                    <form id="expense-form">
+                        <div class="input-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="input-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Food">Food 🍔</option>
+                                <option value="Transport">Transport 🚗</option>
+                                <option value="Utilities">Utilities ⚡</option>
+                                <option value="Entertainment">Entertainment 🎬</option>
+                                <option value="Shopping">Shopping 🛍️</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="note">Context Description Note</label>
+                            <input type="text" id="note" placeholder="What item parameter was acquired?">
+                        </div>
+                        <div class="input-group checkbox-group">
+                            <input type="checkbox" id="is-recurring">
+                            <label for="is-recurring">Automate billing as Monthly Recurring Cost</label>
+                        </div>
+                        <div class="input-group hardware-capture">
+                            <label class="camera-btn">
+                                📸 AI Vision Scan Receipt
+                                <input type="file" id="receipt-input" accept="image/*" capture="environment">
+                            </label>
+                            <span id="file-status">No source asset loaded</span>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submit-btn">Execute Entry Sequence</button>
+                    </form>
+                </div>
+
+                <div class="ledger-section">
+                    <h2>Live Audit Database</h2>
+                    <ul id="transaction-list" class="transaction-list"></ul>
+                </div>
+            </main>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
